@@ -1,0 +1,23 @@
+{
+  "apiVersion": 1,
+  "package": "polypet-demo",
+  "version": "0.1.0",
+  "name": { "zh-CN": "内核加载演示" },
+  "plugins": [
+    {
+      "id": "demo-control",
+      "entry": "cn.edu.buaa.soft.polypet.demo.DemoControl",
+      "inject": ["loader", "app"],
+      "essential": true
+    },
+    {
+      "id": "demo-window",
+      "entry": "cn.edu.buaa.soft.polypet.demo.DemoWindow",
+      "inject": ["loader"]
+    },
+    {
+      "id": "demo-fault",
+      "entry": "cn.edu.buaa.soft.polypet.demo.DemoFault"
+    }
+  ]
+}

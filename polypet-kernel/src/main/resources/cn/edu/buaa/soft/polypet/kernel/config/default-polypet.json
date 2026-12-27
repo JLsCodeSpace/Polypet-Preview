@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entries": [
+    { "id": "input", "plugin": "input-windows" },
+    { "id": "tray", "plugin": "tray" },
+    { "id": "center", "plugin": "plugin-center" },
+    { "id": "xiaoxin-window", "plugin": "pet-window", "config": { "scale": 1.0 } },
+    { "id": "xiaoxin-character", "plugin": "character", "config": { "pack": "shi-xiao-xin" } },
+    { "id": "ruanxiaomiao-character", "plugin": "ruan-xiao-miao", "disabled": true, "config": { "pack": "ruan-xiao-miao" } },
+    { "id": "xiaoxin-tray", "plugin": "pet-tray" }
+  ]
+}

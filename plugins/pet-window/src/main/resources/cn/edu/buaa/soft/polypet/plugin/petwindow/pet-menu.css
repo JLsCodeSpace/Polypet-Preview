@@ -1,0 +1,28 @@
+/* 桌宠右键菜单的样式，配色与控制中心（plugin-center 的 control-center.css）一致。托盘菜单使用同一份样式，改动时两处一起改。 */
+.context-menu {
+    -fx-background-color: #f3f0e7;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(168, 94, 43, 0.20);
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(88, 52, 24, 0.22), 12, 0, 0, 3);
+}
+
+.context-menu .menu-item {
+    -fx-background-radius: 6;
+    -fx-padding: 6 18 6 12;
+}
+
+.context-menu .menu-item .label {
+    -fx-text-fill: #3b2a1e;
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei", "System";
+    -fx-font-size: 13px;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: rgba(168, 93, 42, 0.12);
+}
+
+.context-menu .menu-item:focused .label {
+    -fx-text-fill: #a85e2b;
+}

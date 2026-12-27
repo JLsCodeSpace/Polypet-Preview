@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "百态 · 帮我盯一下",
+  "version": "0.8.1",
+  "description": "将普通下载进度和主动选中的网页文字或开启自动监测后的 OJ 状态同步给本机桌宠。",
+  "permissions": ["downloads", "storage", "alarms", "activeTab", "scripting"],
+  "optional_host_permissions": ["https://accoding.buaa.edu.cn/*", "https://www.luogu.com.cn/*"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "incognito": "not_allowed",
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_popup": "popup.html"}
+}

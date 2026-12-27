@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>cn.edu.buaa.soft.polypet</groupId>
+    <artifactId>polypet-window-plugins</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath>../window-ui/pom.xml</relativePath>
+  </parent>
+  <artifactId>polypet-plugin-window-notes</artifactId>
+  <name>Polypet Plugin: 窗口便签</name>
+  <description>回到指定的应用、文档或窗口时展示本地文字和截图。</description>
+  <dependencies>
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna-platform</artifactId>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+</project>

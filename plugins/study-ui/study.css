@@ -1,0 +1,153 @@
+/* 与控制中心、资料暂存区使用同一组颜色和间距。只加载到本插件的窗口。 */
+.study, .study-hud {
+    -pc-content: #f3f0e7;
+    -pc-sidebar: #f4e7d2;
+    -pc-text: #3b2a1e;
+    -pc-text-secondary: #7c6553;
+    -pc-accent: #a85e2b;
+    -pc-accent-dark: #8f4c20;
+    -pc-line: rgba(168,94,43,.16);
+    -pc-hover: rgba(168,93,42,.065);
+    -pc-active: rgba(168,93,42,.12);
+    -pc-success: #407650;
+    -sheet: #fcfaf4;
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei", "System";
+    -fx-font-size: 13px;
+    -fx-text-background-color: -pc-text;
+    -fx-focus-color: -pc-accent;
+    -fx-faint-focus-color: transparent;
+}
+.study .study-body { -fx-padding: 0 18 16; }
+.study .label { -fx-text-fill: -pc-text; }
+.study .section { -fx-font-size: 14px; -fx-font-weight: bold; }
+.study .muted, .study .chip, .study .legend { -fx-font-size: 12px; -fx-text-fill: -pc-text-secondary; }
+.study .chip { -fx-background-color: -pc-active; -fx-background-radius: 12; -fx-padding: 2 9; }
+.study .success { -fx-text-fill: -pc-success; }
+.study .error { -fx-text-fill: #b23826; }
+.study .accent { -fx-text-fill: -pc-accent-dark; }
+.study .sheet {
+    -fx-background-color: -sheet;
+    -fx-border-color: -pc-line;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 14 16;
+}
+.study .row { -fx-alignment: center-left; }
+.study .button, .study .text-field {
+    -fx-background-color: -sheet;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: -pc-line;
+    -fx-text-fill: -pc-text;
+    -fx-padding: 6 12;
+}
+.study .text-field {
+    -fx-background-color: white;
+    -fx-prompt-text-fill: #998676;
+    -fx-highlight-fill: -pc-accent;
+    -fx-highlight-text-fill: white;
+}
+.study .button { -fx-cursor: hand; -fx-graphic-text-gap: 6; }
+.study .button:hover { -fx-background-color: -pc-hover; -fx-text-fill: -pc-accent-dark; }
+.study .button:pressed { -fx-background-color: -pc-active; }
+.study .button.link, .study .button.plain {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 5 8;
+    -fx-text-fill: -pc-accent-dark;
+}
+.study .button.link:hover, .study .button.plain:hover { -fx-background-color: -pc-active; }
+.study .button.plain { -fx-text-fill: -pc-text-secondary; }
+.study .button.primary {
+    -fx-background-color: -pc-accent;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+}
+.study .button.primary:hover { -fx-background-color: -pc-accent-dark; }
+.study .button.wide { -fx-font-size: 14px; -fx-padding: 9 16; -fx-font-weight: bold; }
+.study .button.selected {
+    -fx-background-color: -pc-sidebar;
+    -fx-border-color: #ca925f;
+    -fx-text-fill: -pc-accent-dark;
+    -fx-font-weight: bold;
+}
+.study .button:focus-visible, .study .text-field:focused { -fx-border-color: -pc-accent; }
+.study .button:focus-visible { -fx-border-insets: -2; -fx-border-radius: 10; }
+.study .button:disabled { -fx-opacity: .42; -fx-cursor: default; }
+.study .button.category { -fx-padding: 5 9; }
+.study .segments {
+    -fx-padding: 3;
+    -fx-background-color: -pc-hover;
+    -fx-background-radius: 10;
+}
+.study .segments .button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 4 13;
+    -fx-text-fill: -pc-text-secondary;
+}
+.study .segments .button:hover { -fx-background-color: -pc-hover; }
+.study .segments .button.selected {
+    -fx-background-color: -sheet;
+    -fx-border-color: -pc-line;
+    -fx-text-fill: -pc-accent-dark;
+}
+.study .progress-bar > .track, .study-hud .progress-bar > .track {
+    -fx-background-color: #e9e0d2; -fx-background-radius: 6; -fx-background-insets: 0;
+}
+.study .progress-bar > .bar, .study-hud .progress-bar > .bar {
+    -fx-background-color: -pc-accent; -fx-background-radius: 6; -fx-background-insets: 0; -fx-padding: 3;
+}
+.study .progress-bar.done > .bar { -fx-background-color: -pc-success; }
+.study .timer { -fx-font-family: "Segoe UI"; -fx-font-size: 44px; -fx-font-weight: bold; }
+.study .timer-ring { -fx-fill: transparent; -fx-stroke: -pc-sidebar; -fx-stroke-width: 7; }
+.study .timer-fill { -fx-fill: transparent; -fx-stroke: -pc-accent; -fx-stroke-width: 7; -fx-stroke-line-cap: round; }
+.study .timer-fill.rest { -fx-stroke: -pc-success; }
+.study .clock-card { -fx-alignment: center; -fx-padding: 18; }
+.study-hud {
+    -fx-background-color: #fcfaf4;
+    -fx-border-color: #c89160;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 2 8;
+    -fx-cursor: hand;
+}
+.study-hud .label { -fx-font-size: 12px; -fx-text-fill: -pc-accent-dark; -fx-font-weight: bold; }
+.study-hud .progress-bar > .bar { -fx-padding: 1; }
+.study .metric { -fx-font-family: "Segoe UI"; -fx-font-size: 25px; -fx-font-weight: bold; }
+.study .metric-cell { -fx-padding: 0 18; }
+.study .divide { -fx-border-color: transparent transparent transparent -pc-line; }
+.study .table { -fx-padding: 0; }
+.study .table-title {
+    -fx-background-color: -pc-sidebar; -fx-background-radius: 11 11 0 0; -fx-padding: 8 14;
+}
+.study .scroll-pane, .study .scroll-pane > .viewport {
+    -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0;
+}
+.study .scroll-bar { -fx-background-color: transparent; -fx-pref-width: 10; }
+.study .scroll-bar .thumb { -fx-background-color: #dfcfbb; -fx-background-radius: 8; }
+.study .button.record {
+    -fx-padding: 8 14;
+    -fx-alignment: center-left;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-border-color: transparent transparent -pc-line transparent;
+    -fx-background-color: transparent;
+}
+.study .button.record:hover { -fx-background-color: -pc-hover; }
+.study .button.record:focus-visible { -fx-border-color: -pc-accent; -fx-border-insets: 0; }
+.study .strip { -fx-background-color: -pc-hover; -fx-background-radius: 6; -fx-padding: 6 10; }
+.study .segment-row {
+    -fx-border-color: transparent transparent -pc-line transparent;
+    -fx-padding: 9 14;
+}
+.study .check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: -pc-line;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+.study .check-box:selected .box { -fx-background-color: -pc-accent; }
+.study .check-box:selected .mark { -fx-background-color: white; }
+.study .metric-cell .metric { -fx-font-family: "Microsoft YaHei UI"; -fx-font-size: 22px; }

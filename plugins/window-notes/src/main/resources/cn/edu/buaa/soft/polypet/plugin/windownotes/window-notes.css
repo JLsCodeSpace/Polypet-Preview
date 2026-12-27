@@ -1,0 +1,145 @@
+/* 颜色与控制中心、资料暂存区保持一致。仅应用于便签的三个根节点。 */
+.notes {
+    -paper: #fcfaf4;
+    -sand: #f4e7d2;
+    -ink: #3b2a1e;
+    -secondary: #7c6553;
+    -accent: #a85e2b;
+    -dark: #8f4c20;
+    -line: rgba(168, 94, 43, 0.18);
+    -hover: rgba(168, 93, 42, 0.08);
+    -danger: #b33f2c;
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei", "System";
+    -fx-font-size: 13px;
+    -fx-text-background-color: -ink;
+    -fx-focus-color: -accent;
+    -fx-faint-focus-color: transparent;
+}
+.notes .label { -fx-text-fill: -ink; }
+.notes .muted { -fx-text-fill: -secondary; -fx-font-size: 12px; }
+.notes .warning { -fx-text-fill: -danger; -fx-font-size: 12px; }
+.notes .field-title, .notes .row-title { -fx-font-weight: bold; }
+.notes .detail-title { -fx-font-size: 17px; -fx-font-weight: bold; }
+.notes .notes-footer { -fx-padding: 12 20 17 20; }
+.notes .feedback { -fx-padding: 0 18 14 18; }
+.notes .note-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -accent;
+    -fx-stroke-linejoin: round;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-width: 1.8;
+}
+.notes .button, .notes .combo-box-base, .notes .text-input {
+    -fx-background-color: -paper;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: -line;
+    -fx-text-fill: -ink;
+    -fx-padding: 7 12;
+}
+.notes .button, .notes .combo-box-base {
+    -fx-cursor: hand;
+}
+.notes .button:hover, .notes .combo-box-base:hover { -fx-background-color: -sand; }
+.notes .button:focused, .notes .combo-box-base:focused, .notes .text-input:focused {
+    -fx-border-color: -accent;
+}
+.notes .button.accent {
+    -fx-background-color: -accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.notes .button.accent:hover { -fx-background-color: -dark; }
+.notes .button.flat { -fx-text-fill: -dark; }
+.notes .button.danger { -fx-text-fill: -danger; }
+.notes .button.danger:hover { -fx-background-color: #f6e3d9; }
+.notes .text-input {
+    -fx-prompt-text-fill: #9a8571;
+    -fx-highlight-fill: #eac8a6;
+    -fx-highlight-text-fill: -ink;
+    -fx-padding: 7 10;
+}
+.notes .text-area { -fx-font-size: 14px; -fx-padding: 5 7; }
+.notes .text-area .content { -fx-background-color: -paper; }
+.notes .combo-box-base { -fx-padding: 2 3; }
+.notes .combo-box > .list-cell { -fx-text-fill: -ink; -fx-padding: 5 7; }
+.notes .combo-box-base > .arrow-button { -fx-padding: 0 8; }
+.notes .combo-box-base > .arrow-button > .arrow { -fx-background-color: -accent; }
+.notes .combo-box-popup .list-view { -fx-background-color: -paper; }
+.notes .combo-box-popup .list-cell { -fx-text-fill: -ink; -fx-background-color: -paper; -fx-padding: 8 12; }
+.notes .combo-box-popup .list-cell:filled:hover, .notes .combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -sand;
+}
+.notes .scroll-pane, .notes .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.notes .scroll-bar { -fx-background-color: transparent; -fx-unit-increment: 16; -fx-block-increment: 72; }
+.notes .scroll-bar .thumb { -fx-background-color: #c9af93; -fx-background-radius: 8; }
+.notes .scroll-bar .increment-arrow, .notes .scroll-bar .decrement-arrow { -fx-background-color: transparent; }
+.notes .editor-form { -fx-padding: 0 20 0 20; }
+.notes .target-box {
+    -fx-background-color: -sand;
+    -fx-background-radius: 12;
+    -fx-padding: 12 14;
+}
+.notes .preview {
+    -fx-cursor: hand;
+    -fx-background-color: -paper;
+    -fx-background-radius: 9;
+    -fx-border-color: -line;
+    -fx-border-radius: 9;
+    -fx-border-style: dashed;
+}
+.notes .picture-placeholder { -fx-font-size: 24px; -fx-text-fill: -accent; }
+.notes .notes-sidebar {
+    -fx-background-color: -sand;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+}
+.notes .notes-main { -fx-padding: 0 18 18 18; }
+.notes .notes-sidebar .list-view, .notes .notes-sidebar .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.notes .notes-sidebar .list-cell:filled {
+    -fx-padding: 12 9;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+}
+.notes .notes-sidebar .list-cell:filled:hover { -fx-background-color: -hover; }
+.notes .notes-sidebar .list-cell:filled:selected { -fx-background-color: -paper; }
+.notes .badge {
+    -fx-text-fill: -dark;
+    -fx-background-color: -hover;
+    -fx-font-size: 11px;
+    -fx-padding: 2 6;
+    -fx-background-radius: 8;
+}
+.notes .details {
+    -fx-background-color: -paper;
+    -fx-background-radius: 12;
+    -fx-padding: 18;
+}
+.notes .note-body { -fx-padding: 4 9 6 0; }
+.notes .body-text { -fx-font-size: 14px; -fx-line-spacing: 3; }
+.notes.note-card {
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(143, 76, 32, 0.4);
+    -fx-border-radius: 14;
+    -fx-background-color: linear-gradient(to bottom, #f8ead4 0%, #fcfaf4 30%);
+    -fx-padding: 13 15 12 15;
+}
+.notes .grip { -fx-cursor: move; -fx-padding: 1 0 6 0; }
+.notes .card-title { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -dark; }
+.notes .button.pager {
+    -fx-padding: 0 9 2 9;
+    -fx-font-size: 18px;
+    -fx-text-fill: -dark;
+    -fx-background-color: transparent;
+}
+.notes .button.pager:hover { -fx-background-color: -sand; }
+.notes.note-card .button.accent { -fx-padding: 5 11; }

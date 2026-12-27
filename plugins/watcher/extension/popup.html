@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<style>
+body{width:300px;margin:0;background:#f3f0e7;color:#3b2a1e;font:13px/1.6 "Microsoft YaHei UI"}
+header{padding:15px 18px;background:#f4e7d2;color:#8f4c20;font-size:17px;font-weight:bold}
+section{margin:12px;padding:14px;background:#fffaf1;border-radius:14px}
+input,button,select{font:inherit;box-sizing:border-box;border-radius:8px;border:1px solid #e2ceba;padding:6px}
+input[type=password]{width:100%;margin:8px 0}button{margin:6px 2px 0 0;background:#f4e7d2;color:#8f4c20;cursor:pointer}
+button:hover{border-color:#a85e2b}#pair,#grant{background:#a85e2b;color:white}
+p{color:#7c6553;margin:6px 0}#message{padding:0 16px 12px;color:#8f4c20}
+</style>
+<header>百态　/　帮我盯一下</header>
+<section><strong id="state">浏览器配对</strong>
+<div id="setup"><p>右键桌宠 → 监看设置 → 复制配对码</p>
+<input id="key" type="password" placeholder="粘贴配对码" autocomplete="off">
+<label><input type="checkbox" id="both" checked>同时授权 Accoding 和洛谷</label><br>
+<button id="pair">连接桌宠</button></div>
+<div id="linked" hidden><p id="sites"></p><button id="grant">授权两个站点</button>
+<button id="sync">立即同步</button><button id="off">断开配对</button></div>
+<p>下载与评测开关在桌宠「监看设置」中管理。</p></section>
+<section id="manual" hidden><strong>手动监看</strong>
+<select id="platform" aria-label="评测平台"><option>Accoding</option><option>希冀</option><option>洛谷</option></select>
+<div><button id="pick">点选网页文字</button><button id="judge">点选评测状态</button>
+<button id="auto">自动监测本页</button><button id="cancel">停止本页点选</button></div><p id="mode"></p></section>
+<p id="message" role="status"></p><script src="popup.js"></script></html>

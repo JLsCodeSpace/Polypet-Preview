@@ -1,0 +1,23 @@
+{
+  "apiVersion": 1,
+  "package": "plugin-center",
+  "version": "0.1.0",
+  "category": "system",
+  "name": {
+    "zh-CN": "控制中心"
+  },
+  "plugins": [
+    {
+      "id": "plugin-center",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.plugincenter.PluginCenter",
+      "inject": [
+        "loader",
+        "tray"
+      ],
+      "essential": true,
+      "description": {
+        "zh-CN": "托盘里的「控制中心」窗口：按「插件」「设置」两页查看各插件包的状态并启停"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "apiVersion": 1,
+  "package": "pet-window",
+  "version": "0.1.0",
+  "category": "system",
+  "name": { "zh-CN": "桌宠窗口", "en": "Pet Window" },
+  "plugins": [
+    {
+      "id": "pet-window",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.petwindow.PetWindowPlugin",
+      "inject": ["character"],
+      "optional": ["input"],
+      "provides": ["pet"],
+      "essential": true,
+      "description": { "zh-CN": "透明置顶的桌宠窗口：待机眨眼、随敲击左右拍鳍、拖动与位置记忆、右键菜单" }
+    },
+    {
+      "id": "pet-tray",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.petwindow.PetTrayPlugin",
+      "inject": ["pet", "tray"],
+      "description": { "zh-CN": "在托盘菜单里加入「显示/隐藏桌宠」" }
+    }
+  ]
+}

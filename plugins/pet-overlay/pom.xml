@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>cn.edu.buaa.soft.polypet</groupId>
+    <artifactId>polypet-plugins</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>polypet-plugin-pet-overlay</artifactId>
+  <name>Polypet Plugin: 桌宠浮层管理</name>
+  <dependencies>
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna-platform</artifactId>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+</project>

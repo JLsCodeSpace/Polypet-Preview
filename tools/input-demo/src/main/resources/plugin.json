@@ -1,0 +1,18 @@
+{
+  "apiVersion": 1,
+  "package": "input-demo",
+  "version": "0.1.0",
+  "category": "system",
+  "name": {
+    "zh-CN": "演示输入"
+  },
+  "plugins": [
+    {
+      "id": "input-demo",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.inputdemo.DemoInput",
+      "provides": [
+        "input"
+      ]
+    }
+  ]
+}

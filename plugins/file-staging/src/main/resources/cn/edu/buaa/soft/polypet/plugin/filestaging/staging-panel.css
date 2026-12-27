@@ -1,0 +1,333 @@
+/* 对齐控制中心的内容区、侧栏和交互色，样式只随暂存区窗口加载。 */
+.staging-panel, .staging-dialog, .context-menu {
+    -pc-content: #f3f0e7;
+    -pc-sidebar: #f4e7d2;
+    -pc-text: #3b2a1e;
+    -pc-text-secondary: #7c6553;
+    -pc-accent: #a85e2b;
+    -pc-accent-dark: #8f4c20;
+    -pc-line: rgba(168, 94, 43, 0.16);
+    -pc-hover: rgba(168, 93, 42, 0.06);
+    -pc-active: rgba(168, 93, 42, 0.12);
+    -pc-danger: #c43d2a;
+    -sheet: #fcfaf4;
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei", "System";
+    -fx-font-size: 13px;
+    -fx-background-color: -pc-content;
+    -fx-text-background-color: -pc-text;
+    -fx-focus-color: -pc-accent;
+    -fx-faint-focus-color: transparent;
+}
+
+.staging-content {
+    -fx-padding: 0 18 16;
+}
+
+.staging-icon {
+    -fx-fill: transparent;
+    -fx-stroke: -pc-accent;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+    -fx-stroke-width: 1.5;
+}
+
+.item-count, .source-path, .empty-hint, .dialog-hint, .file-time {
+    -fx-text-fill: -pc-text-secondary;
+    -fx-font-size: 12px;
+}
+
+.item-count {
+    -fx-background-color: rgba(168, 94, 43, 0.10);
+    -fx-background-radius: 10;
+    -fx-padding: 2 8;
+}
+
+.staging-panel .button, .staging-dialog .button, .staging-dialog .choice-box {
+    -fx-background-color: -sheet;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: -pc-line;
+    -fx-text-fill: -pc-text;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+
+.panel-tools .button, .staging-panel .selection-action, .staging-panel .danger-action {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-graphic-text-gap: 7;
+    -fx-padding: 6 9;
+}
+
+.panel-tools .button {
+    -fx-text-fill: -pc-accent-dark;
+}
+
+.staging-panel .selection-action {
+    -fx-text-fill: -pc-accent-dark;
+    -fx-font-size: 12px;
+    -fx-padding: 3 7;
+}
+
+.staging-panel .button:hover, .staging-dialog .button:hover, .staging-dialog .choice-box:hover {
+    -fx-background-color: -pc-hover;
+    -fx-text-fill: -pc-accent-dark;
+}
+
+.staging-panel .button:pressed, .staging-dialog .button:pressed {
+    -fx-background-color: -pc-active;
+}
+
+.staging-panel .danger-action {
+    -fx-text-fill: -pc-danger;
+}
+
+.staging-panel .danger-action:hover {
+    -fx-background-color: rgba(196, 61, 42, 0.10);
+    -fx-text-fill: -pc-danger;
+}
+
+.staging-panel .primary-action, .staging-dialog .primary-action, .staging-dialog .delete-action {
+    -fx-background-color: -pc-accent;
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-padding: 6 15;
+}
+
+.staging-panel .primary-action:hover, .staging-dialog .primary-action:hover {
+    -fx-background-color: -pc-accent-dark;
+    -fx-text-fill: white;
+}
+
+.staging-dialog .delete-action {
+    -fx-background-color: -pc-danger;
+}
+
+.staging-dialog .delete-action:hover {
+    -fx-background-color: #a22d1f;
+    -fx-text-fill: white;
+}
+
+.staging-panel .button:focus-visible, .staging-dialog .button:focus-visible, .staging-dialog .choice-box:focused {
+    -fx-border-color: -pc-accent;
+    -fx-border-insets: -2;
+    -fx-border-radius: 10;
+}
+
+.staging-panel .button:disabled, .staging-dialog .button:disabled {
+    -fx-cursor: default;
+    -fx-opacity: 0.45;
+}
+
+/* 清单和来源行共用边框。保留选中标记，让多选与悬停容易区分。 */
+.file-list, .recovery-list {
+    -fx-background-color: -sheet;
+    -fx-background-radius: 12;
+    -fx-border-color: -pc-line;
+    -fx-border-radius: 12;
+    -fx-padding: 0;
+}
+
+.file-table, .feedback-box, .feedback-box > .viewport {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.file-table {
+    -fx-fixed-cell-size: 44;
+    -fx-table-cell-border-color: transparent;
+}
+
+.file-table .column-header-background {
+    -fx-background-color: -pc-sidebar;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-color: transparent transparent -pc-line transparent;
+}
+
+.file-table .column-header, .file-table .filler {
+    -fx-size: 34;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.file-table .column-header > .label {
+    -fx-padding: 0 12;
+    -fx-alignment: center-left;
+    -fx-text-fill: -pc-text-secondary;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+.file-table .column-header .arrow {
+    -fx-background-color: -pc-accent;
+}
+
+.file-table .table-row-cell, .recovery-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.file-table .table-row-cell:filled, .recovery-list .list-cell:filled {
+    -fx-border-color: -pc-line;
+}
+
+.file-table .table-row-cell:filled:hover, .recovery-list .list-cell:filled:hover {
+    -fx-background-color: -pc-hover;
+}
+
+.file-table .table-row-cell:filled:selected, .recovery-list .list-cell:filled:selected {
+    -fx-background-color: -pc-active;
+    -fx-border-color: transparent transparent -pc-line -pc-accent;
+    -fx-border-width: 0 0 1 3;
+    -fx-text-background-color: -pc-accent-dark;
+}
+
+.file-table:focus-visible .table-row-cell:filled:focused, .recovery-list:focus-visible .list-cell:filled:focused {
+    -fx-border-color: -pc-accent;
+}
+
+.file-table .table-cell, .recovery-list .list-cell {
+    -fx-padding: 0 12;
+    -fx-graphic-text-gap: 8;
+    -fx-alignment: center-left;
+}
+
+.file-table .table-cell {
+    -fx-border-color: transparent;
+    -fx-text-fill: -pc-text;
+}
+
+.file-table .file-name .staging-icon {
+    -fx-stroke-width: 1.35;
+}
+
+.file-table .table-row-cell:selected .file-name {
+    -fx-text-fill: -pc-accent-dark;
+}
+
+.file-table .file-time, .file-table .status-unchecked {
+    -fx-text-fill: -pc-text-secondary;
+}
+
+.file-table .status-ready {
+    -fx-text-fill: #3c7446;
+}
+
+.file-table .status-missing {
+    -fx-text-fill: #97600c;
+}
+
+.file-table .status-unreadable, .file-table .status-not-a-file {
+    -fx-text-fill: -pc-danger;
+}
+
+.file-table .table-cell > Circle {
+    -fx-fill: -fx-text-fill;
+}
+
+.empty-list .staging-icon {
+    -fx-fill: -pc-sidebar;
+    -fx-stroke-width: 2;
+}
+
+.empty-title, .section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.source-line {
+    -fx-padding: 5 6 5 12;
+    -fx-background-color: -pc-hover;
+    -fx-background-radius: 0 0 12 12;
+    -fx-border-color: -pc-line transparent transparent transparent;
+}
+
+.source-caption {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.feedback-box {
+    -fx-background-color: -pc-text;
+    -fx-background-radius: 10;
+}
+
+.feedback-message {
+    -fx-text-fill: #fff3dd;
+    -fx-padding: 8 12;
+}
+
+.scroll-bar:vertical, .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(168, 94, 43, 0.30);
+    -fx-background-insets: 1;
+    -fx-background-radius: 4;
+}
+
+.feedback-box .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(255, 243, 221, 0.48);
+}
+
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+}
+
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-shape: null;
+    -fx-padding: 0;
+}
+
+.staging-dialog > .content {
+    -fx-padding: 0 20 18;
+}
+
+.staging-dialog > .button-bar > .container {
+    -fx-border-color: -pc-line transparent transparent transparent;
+    -fx-padding: 12 20;
+}
+
+.staging-dialog .separator .line {
+    -fx-border-color: -pc-line transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.staging-dialog .choice-box {
+    -fx-padding: 2 5;
+}
+
+.staging-dialog .choice-box .arrow {
+    -fx-background-color: -pc-accent;
+}
+
+.context-menu {
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(168, 94, 43, 0.20);
+    -fx-border-radius: 8;
+    -fx-padding: 4;
+    -fx-effect: dropshadow(gaussian, rgba(88, 52, 24, 0.22), 12, 0, 0, 3);
+}
+
+.context-menu .menu-item {
+    -fx-background-radius: 6;
+    -fx-padding: 6 18 6 12;
+    -fx-mark-color: -pc-accent;
+}
+
+.context-menu .menu-item .label {
+    -fx-text-fill: -pc-text;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: -pc-active;
+}
+
+.context-menu .menu-item:focused .label {
+    -fx-text-fill: -pc-accent;
+}

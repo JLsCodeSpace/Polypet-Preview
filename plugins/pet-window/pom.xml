@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.edu.buaa.soft.polypet</groupId>
+    <artifactId>polypet-plugins</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>polypet-plugin-pet-window</artifactId>
+  <name>Polypet Plugin: 桌宠窗口</name>
+  <description>提供 pet 服务：透明置顶窗口、拖动与贴边、窗口插槽（身上小部件、右键菜单）。</description>
+
+  <dependencies>
+    <!-- JNA 由内核共享父层提供，插件 jar 里不打包，因为它的本地库在一个 JVM 里只能被一个类加载器加载 -->
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna-platform</artifactId>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.edu.buaa.soft.polypet</groupId>
+    <artifactId>polypet-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>polypet-plugins</artifactId>
+  <packaging>pom</packaging>
+  <name>Polypet Plugins</name>
+  <description>官方插件。每个子模块构建出一个独立的插件 jar，由内核在运行时加载。</description>
+
+  <modules>
+    <module>window-ui</module>
+    <module>input-windows</module>
+    <module>pet-window</module>
+    <module>pet-overlay</module>
+    <module>character</module>
+    <module>shi-xiao-xin-neon</module>
+    <module>file-staging</module>
+    <module>window-notes</module>
+    <module>watcher</module>
+    <module>focus-companion</module>
+    <module>activity-report</module>
+    <module>tray</module>
+    <module>plugin-center</module>
+    <!-- 测试工具：跟着编译，但不放进软件 -->
+    <module>../tools/input-demo</module>
+  </modules>
+
+  <!--
+    插件只编译期依赖共享父层（polypet-api、JavaFX、Jackson、JNA），一律 provided：
+    运行时由内核的类加载器提供，插件 jar 里不能再打包一份。
+    插件之间不得互相依赖（只能通过 polypet-api 里的服务定义和事件交互）。
+  -->
+  <dependencies>
+    <dependency>
+      <groupId>cn.edu.buaa.soft.polypet</groupId>
+      <artifactId>polypet-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <profiles>
+    <profile>
+      <id>dev</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <version>3.2.0</version>
+            <executions>
+              <execution>
+                <id>stage-plugin</id>
+                <phase>package</phase>
+                <goals><goal>run</goal></goals>
+                <configuration>
+                  <target xmlns:if="ant:if">
+                    <available file="${project.build.outputDirectory}/plugin.json" property="plugin.manifest.present"/>
+                    <mkdir dir="${maven.multiModuleProjectDirectory}/.polypet-dev/plugins"/>
+                    <copy if:set="plugin.manifest.present"
+                          file="${project.build.directory}/${project.build.finalName}.jar"
+                          tofile="${maven.multiModuleProjectDirectory}/.polypet-dev/plugins/${project.artifactId}.jar"/>
+                  </target>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.edu.buaa.soft.polypet</groupId>
+    <artifactId>polypet-window-plugins</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath>../window-ui/pom.xml</relativePath>
+  </parent>
+
+  <artifactId>polypet-plugin-watcher</artifactId>
+  <name>Polypet Plugin: 帮我盯一下</name>
+  <description>跟踪下载、网页评测和终端任务，在桌宠旁显示进度并提醒结果。</description>
+  <dependencies>
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna-platform</artifactId>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+</project>

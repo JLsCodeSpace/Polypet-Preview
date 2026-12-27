@@ -1,0 +1,76 @@
+/* 窗口便签的标题栏。所有选择器限定到窗口外框或标题栏，保留各插件自己的正文样式。 */
+.root.polypet-window {
+    -fx-background-color: #f3f0e7;
+    -fx-background-radius: 14;
+    -fx-border-color: rgba(143, 76, 32, 0.4);
+    -fx-border-radius: 14;
+}
+.polypet-window .window-header {
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei", "System";
+    -fx-padding: 15 18 13 20;
+}
+.window-header .window-tile {
+    -fx-background-color: #f4e7d2;
+    -fx-background-radius: 11;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+    -fx-max-width: 38;
+    -fx-max-height: 38;
+}
+.window-header .window-glyph {
+    -fx-fill: transparent;
+    -fx-stroke: #a85e2b;
+    -fx-stroke-line-join: round;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-width: 1.8;
+}
+.window-header .label.window-title {
+    -fx-text-fill: #3b2a1e;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.window-header .window-actions { -fx-cursor: default; }
+.window-header .window-buttons .button.window-control {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-border-insets: 0;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+    -fx-pref-width: 38;
+    -fx-pref-height: 38;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+.window-header .window-diamond {
+    -fx-fill: #b86d3a;
+    -fx-stroke: #8f4c20;
+    -fx-stroke-width: 1.5;
+}
+.window-header .window-mark {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+}
+.window-header .window-close:hover .window-diamond { -fx-fill: #8f4c20; }
+.window-header .window-minimize .window-diamond { -fx-fill: #f4e7d2; -fx-stroke: #b86d3a; }
+.window-header .window-minimize .window-mark { -fx-stroke: #8f4c20; -fx-stroke-width: 2.2; }
+.window-header .window-minimize:hover .window-diamond { -fx-fill: #ebc69c; -fx-stroke: #8f4c20; }
+.window-header .window-control:pressed .window-diamond { -fx-scale-x: .92; -fx-scale-y: .92; }
+
+/* 标题栏下方紧邻的分组选项卡。 */
+.polypet-window .window-tabs > .tab-header-area { -fx-padding: 0 0 3; }
+.polypet-window .window-tabs .tab-header-background { -fx-background-color: transparent; }
+.polypet-window .window-tabs .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+}
+.polypet-window .window-tabs .tab:hover { -fx-background-color: #f8ead4; }
+.polypet-window .window-tabs .tab:selected { -fx-background-color: #f4e7d2; }
+.polypet-window .window-tabs .tab-label { -fx-text-fill: #7c6553; }
+.polypet-window .window-tabs .tab:selected .tab-label { -fx-text-fill: #8f4c20; -fx-font-weight: bold; }

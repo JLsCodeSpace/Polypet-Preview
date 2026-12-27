@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "entries": [
+    { "id": "input", "plugin": "input-windows" },
+    { "id": "tray", "plugin": "tray" },
+    { "id": "center", "plugin": "plugin-center" },
+    { "id": "xiaoxin-window", "plugin": "pet-window", "config": { "scale": 1.0 } },
+    { "id": "xiaoxin-character", "plugin": "character", "config": { "pack": "shi-xiao-xin" } },
+    { "id": "xiaoxin-neon", "plugin": "neon-actions", "disabled": true },
+    { "id": "ruanxiaomiao-character", "plugin": "ruan-xiao-miao", "disabled": true, "config": { "pack": "ruan-xiao-miao" } },
+    { "id": "xiaoxin-tray", "plugin": "pet-tray" },
+    { "id": "xiaoxin-overlay", "plugin": "pet-overlay" },
+    { "id": "file-staging", "plugin": "file-staging" },
+    { "id": "file-staging-overlay", "plugin": "file-staging-overlay" },
+    { "id": "window-notes", "plugin": "window-notes" },
+    { "id": "window-notes-overlay", "plugin": "window-notes-overlay" },
+    { "id": "watcher", "plugin": "watcher" },
+    { "id": "watcher-overlay", "plugin": "watcher-overlay" },
+    { "id": "focus-core", "plugin": "focus-core" },
+    { "id": "focus-pet", "plugin": "focus-pet" },
+    { "id": "focus-overlay", "plugin": "focus-overlay" },
+    { "id": "activity-core", "plugin": "activity-core" },
+    { "id": "activity-input", "plugin": "activity-input" },
+    { "id": "activity-view", "plugin": "activity-view" }
+  ]
+}

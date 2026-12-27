@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.edu.buaa.soft.polypet</groupId>
+    <artifactId>polypet-plugins</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath>../../plugins/pom.xml</relativePath>
+  </parent>
+
+  <artifactId>polypet-plugin-input-demo</artifactId>
+  <name>Polypet Tool: 演示输入</name>
+  <description>测试工具，不随软件提供。提供 InputSource：按固定节奏自动产生敲击，代替真实键盘。</description>
+
+  <profiles>
+    <profile>
+      <id>dev</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>stage-plugin</id>
+                <configuration>
+                  <!-- 取代父 pom 的复制步骤：不放进软件的插件目录，并删掉以前打包留下的 JAR。 -->
+                  <target combine.self="override">
+                    <delete file="${maven.multiModuleProjectDirectory}/.polypet-dev/plugins/${project.artifactId}.jar"/>
+                  </target>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

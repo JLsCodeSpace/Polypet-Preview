@@ -1,0 +1,16 @@
+{
+  "apiVersion": 1,
+  "package": "pet-overlay",
+  "category": "system",
+  "version": "0.1.0",
+  "name": { "zh-CN": "桌宠浮层管理", "en": "Pet Overlay" },
+  "plugins": [{
+    "id": "pet-overlay",
+    "entry": "cn.edu.buaa.soft.polypet.plugin.petoverlay.PetOverlayPlugin",
+    "essential": true,
+    "inject": ["pet"],
+    "optional": [],
+    "provides": ["pet-overlay"],
+    "description": { "zh-CN": "为桌宠旁的卡片、状态和通知安排位置，避开应用内的操作窗口。" }
+  }]
+}

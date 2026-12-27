@@ -1,0 +1,58 @@
+{
+  "apiVersion": 1,
+  "package": "activity-report",
+  "version": "0.1.0",
+  "name": {
+    "zh-CN": "活动日报",
+    "en": "activity-report"
+  },
+  "plugins": [
+    {
+      "id": "activity-core",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.activity.ActivityCore",
+      "inject": [],
+      "optional": [],
+      "provides": [
+        "activity",
+        "activity-recorder",
+        "activity-control"
+      ],
+      "description": {
+        "zh-CN": "活动记录"
+      }
+    },
+    {
+      "id": "activity-input",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.activity.ActivityInput",
+      "inject": [
+        "activity-recorder",
+        "input"
+      ],
+      "optional": [
+        "focus"
+      ],
+      "provides": [],
+      "description": {
+        "zh-CN": "采集键鼠次数，不记录键值"
+      }
+    },
+    {
+      "id": "activity-view",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.activity.ActivityView",
+      "inject": [
+        "activity",
+        "activity-control",
+        "pet"
+      ],
+      "optional": [
+        "focus"
+      ],
+      "provides": [
+        "report-view"
+      ],
+      "description": {
+        "zh-CN": "查看日报与专注详情"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "apiVersion": 1, "package": "shi-xiao-xin-neon", "version": "0.1.0",
+  "name": {"zh-CN":"士小信 Neon","en":"Shi Xiao Xin Neon"},
+  "description": {"zh-CN":"让士小信改用实时绘制，关闭后恢复原版。需要先开启角色包里的士小信。支持视线跟随、敲击与表情，右键多出「Neon 动作」。"},
+  "plugins": [{
+    "id":"neon-actions",
+    "entry":"cn.edu.buaa.soft.polypet.plugin.neon.NeonPlugin",
+    "inject":["pet","character-shi-xiao-xin"],
+    "description":{"zh-CN":"实时绘制的外观与右键「Neon 动作」"}
+  }]
+}

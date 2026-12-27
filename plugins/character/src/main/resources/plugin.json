@@ -1,0 +1,21 @@
+{
+  "apiVersion": 1,
+  "package": "character",
+  "version": "0.1.0",
+  "name": { "zh-CN": "角色包", "en": "Character Packs" },
+  "description": { "zh-CN": "读取角色的精灵图和动作表，供桌宠绘制；内置角色士小信、软小喵" },
+  "plugins": [
+    {
+      "id": "character",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.character.CharacterPlugin",
+      "provides": ["character", "character-shi-xiao-xin"],
+      "description": { "zh-CN": "角色：士小信" }
+    },
+    {
+      "id": "ruan-xiao-miao",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.character.CharacterPlugin",
+      "provides": ["character", "character-ruan-xiao-miao"],
+      "description": { "zh-CN": "角色：软小喵" }
+    }
+  ]
+}

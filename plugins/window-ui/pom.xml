@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>cn.edu.buaa.soft.polypet</groupId>
+    <artifactId>polypet-plugins</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>polypet-window-plugins</artifactId>
+  <packaging>pom</packaging>
+  <name>Polypet 窗口插件公共源码</name>
+
+  <!-- 仅带独立窗口的插件继承。每个包自行编译一份，不引入运行时插件依赖。 -->
+  <build>
+    <plugins>
+      <!-- 子模块可以独立声明角色素材或学习面板样式，不覆盖公共样式。 -->
+      <plugin>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>window-styles</id>
+            <phase>process-resources</phase>
+            <goals><goal>copy-resources</goal></goals>
+            <configuration>
+              <outputDirectory>${project.build.outputDirectory}</outputDirectory>
+              <resources>
+                <resource><directory>../window-ui/src/main/resources</directory></resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- 把公共源码注册到项目中，IDE 导入和 Maven 编译使用同一组源码目录。 -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.9.0</version>
+        <executions>
+          <execution>
+            <!-- VS Code 的 Java 扩展用 m2e 导入项目，配置时就要登记源码目录。 -->
+            <?m2e execute onConfiguration?>
+            <id>window-sources</id>
+            <phase>generate-sources</phase>
+            <goals><goal>add-source</goal></goals>
+            <configuration>
+              <sources>
+                <source>${project.basedir}/../window-ui/src/main/java</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "entries": [
+    { "id": "demo-control", "plugin": "demo-control" },
+    { "id": "demo-window", "plugin": "demo-window", "config": { "title": "来自外部 JAR 的 Polypet 演示窗口" } },
+    { "id": "demo-fault", "plugin": "demo-fault", "disabled": true }
+  ]
+}

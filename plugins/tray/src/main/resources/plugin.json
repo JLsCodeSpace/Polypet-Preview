@@ -1,0 +1,17 @@
+{
+  "apiVersion": 1,
+  "package": "tray",
+  "version": "0.1.0",
+  "category": "system",
+  "name": { "zh-CN": "托盘", "en": "Tray" },
+  "plugins": [
+    {
+      "id": "tray",
+      "entry": "cn.edu.buaa.soft.polypet.plugin.tray.TrayPlugin",
+      "inject": ["app"],
+      "provides": ["tray"],
+      "essential": true,
+      "description": { "zh-CN": "系统托盘图标与菜单：其他插件往菜单里添加入口，托盘自己只提供「退出」" }
+    }
+  ]
+}

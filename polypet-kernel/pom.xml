@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.edu.buaa.soft.polypet</groupId>
+    <artifactId>polypet-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>polypet-kernel</artifactId>
+  <name>Polypet Kernel</name>
+  <description>内核：插件的加载、生命周期、服务与事件，应用配置，日志与 error.log，启动 JavaFX。</description>
+
+  <!--
+    内核的类路径就是所有插件共享的父层：polypet-api、JavaFX、Jackson、JNA。
+    JNA 必须放在这里而不是插件 jar 里：它的本地库在一个 JVM 中只能被一个类加载器加载，
+    放进插件会导致热重载后报 "already loaded in another classloader"。
+  -->
+  <dependencies>
+    <!-- 输入生命周期联调仅在测试类路径加载 Windows 插件。 -->
+    <dependency>
+      <groupId>cn.edu.buaa.soft.polypet</groupId>
+      <artifactId>polypet-plugin-input-windows</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>cn.edu.buaa.soft.polypet</groupId>
+      <artifactId>polypet-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>net.java.dev.jna</groupId>
+      <artifactId>jna-platform</artifactId>
+    </dependency>
+  </dependencies>
+
+  <profiles>
+    <profile>
+      <id>dev</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-dependency-plugin</artifactId>
+            <version>3.9.0</version>
+            <executions>
+              <execution>
+                <id>stage-runtime</id>
+                <phase>package</phase>
+                <goals><goal>copy-dependencies</goal></goals>
+                <configuration>
+                  <includeScope>runtime</includeScope>
+                  <outputDirectory>${project.build.directory}/runtime</outputDirectory>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jar-plugin</artifactId>
+            <version>3.5.0</version>
+            <executions>
+              <execution>
+                <id>demo-plugin</id>
+                <phase>package</phase>
+                <goals><goal>test-jar</goal></goals>
+                <configuration>
+                  <classifier>demo</classifier>
+                  <includes>
+                    <include>cn/edu/buaa/soft/polypet/demo/**</include>
+                    <include>plugin.json</include>
+                  </includes>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <version>3.2.0</version>
+            <executions>
+              <execution>
+                <id>stage-demo</id>
+                <phase>package</phase>
+                <goals><goal>run</goal></goals>
+                <configuration>
+                  <target>
+                    <copy file="${project.build.directory}/${project.build.finalName}-demo.jar"
+                          tofile="${maven.multiModuleProjectDirectory}/.polypet-dev/demo/plugins/polypet-demo.jar"/>
+                  </target>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

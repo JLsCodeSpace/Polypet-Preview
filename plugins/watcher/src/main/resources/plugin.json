@@ -1,0 +1,21 @@
+{
+  "apiVersion": 1,
+  "package": "watcher",
+  "version": "1.0.0-rc.1",
+  "name": { "zh-CN": "帮我盯一下", "en": "Watcher" },
+  "plugins": [{
+    "id": "watcher",
+    "entry": "cn.edu.buaa.soft.polypet.plugin.watcher.WatcherPlugin",
+    "inject": ["pet"],
+    "optional": [],
+    "provides": ["watcher-feed"],
+    "description": {"zh-CN": "监看下载、评测、终端任务、进程与文件。通过面板、气泡或桌宠动作提醒结果。"}
+  }, {
+    "id": "watcher-overlay",
+    "entry": "cn.edu.buaa.soft.polypet.plugin.watcher.WatcherOverlayPlugin",
+    "inject": ["watcher-feed", "pet-overlay"],
+    "optional": [],
+    "provides": [],
+    "description": {"zh-CN": "跟随面板与轻量气泡，单独停用不关闭监看服务。"}
+  }]
+}

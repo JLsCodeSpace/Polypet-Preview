@@ -1,0 +1,325 @@
+/* 控制中心样式。列表与详情的尺寸参照 DeepSeek Harness 的插件页，颜色使用暖棕色系。 */
+.root {
+    -fx-font-family: "Microsoft YaHei UI", "Microsoft YaHei", "System";
+    -pc-accent: #a85e2b;
+    -pc-accent-dark: #8f4c20;
+    -pc-sidebar: #f4e7d2;
+    -pc-content: #f3f0e7;
+    -pc-text: #3b2a1e;
+    -pc-text-secondary: #7c6553;
+    -pc-text-tertiary: #a3907f;
+    -pc-line: rgba(168, 94, 43, 0.16);
+    -pc-hover: rgba(168, 93, 42, 0.06);
+    -pc-active: rgba(168, 93, 42, 0.12);
+    -pc-danger: #c43d2a;
+    -pc-warn: #c98a2e;
+    -pc-success: #4f9a5a;
+}
+
+.control-center {
+    -fx-background-color: -pc-content;
+    -fx-background-radius: 8;
+}
+
+/* ———— 侧栏 ———— */
+.sidebar {
+    -fx-background-color: -pc-sidebar;
+    -fx-padding: 24 12 24 12;
+}
+
+.nav-button {
+    -fx-pref-height: 35;
+    -fx-min-height: 35;
+    -fx-padding: 0 12 0 12;
+    -fx-background-radius: 8;
+}
+
+.nav-button:hover {
+    -fx-background-color: -pc-hover;
+}
+
+.nav-button:selected {
+    -fx-background-color: -pc-active;
+}
+
+.nav-text {
+    -fx-text-fill: -pc-accent;
+    -fx-font-size: 20px;
+}
+
+.nav-icon-shape {
+    -fx-fill: transparent;
+    -fx-stroke: -pc-accent;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ———— 内容区 ———— */
+.content {
+    -fx-background-color: -pc-content;
+}
+
+.home-logo {
+    -fx-opacity: 0.2;
+}
+
+.close-diamond {
+    -fx-fill: #b86d3a;
+    -fx-stroke: -pc-accent-dark;
+    -fx-stroke-width: 1.5;
+}
+
+.close-cross {
+    -fx-stroke: #fff3dd;
+    -fx-stroke-width: 2.5;
+    -fx-stroke-line-cap: round;
+}
+
+.close-button:hover .close-diamond {
+    -fx-fill: -pc-accent;
+}
+
+.close-button:pressed .close-diamond {
+    -fx-fill: -pc-accent-dark;
+}
+
+.notice {
+    -fx-background-color: -pc-text;
+    -fx-background-radius: 12;
+    -fx-text-fill: #fff3dd;
+    -fx-font-size: 13px;
+    -fx-padding: 10 16 10 16;
+    -fx-max-width: 520;
+    -fx-translate-y: -24;
+}
+
+.page-scroll,
+.page-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.page-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+
+.page-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(168, 94, 43, 0.25);
+    -fx-background-radius: 4;
+}
+
+.page-scroll .scroll-bar .increment-button,
+.page-scroll .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+}
+
+.page-scroll .scroll-bar .increment-arrow,
+.page-scroll .scroll-bar .decrement-arrow {
+    -fx-shape: null;
+    -fx-padding: 0;
+}
+
+.page {
+    -fx-padding: 28 48 48 40;
+}
+
+.page-title {
+    -fx-text-fill: -pc-text;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle {
+    -fx-text-fill: -pc-text-secondary;
+    -fx-font-size: 13px;
+}
+
+.empty-text {
+    -fx-text-fill: -pc-text-tertiary;
+    -fx-font-size: 13px;
+    -fx-padding: 8 0 0 0;
+}
+
+/* ———— 卡片 ———— */
+.package-card {
+    -fx-padding: 8;
+    -fx-background-radius: 20;
+}
+
+.package-card:hover {
+    -fx-background-color: -pc-hover;
+}
+
+.package-card:pressed {
+    -fx-background-color: -pc-active;
+}
+
+.package-icon {
+    -fx-background-color: -pc-sidebar;
+    -fx-background-radius: 16;
+    -fx-border-color: -pc-line;
+    -fx-border-radius: 16;
+}
+
+.package-initial {
+    -fx-text-fill: -pc-accent;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.card-title {
+    -fx-text-fill: -pc-text;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.card-description {
+    -fx-text-fill: -pc-text-tertiary;
+    -fx-font-size: 13px;
+}
+
+.card-failure {
+    -fx-text-fill: -pc-danger;
+    -fx-font-size: 12px;
+    -fx-padding: 4 0 0 70;
+}
+
+.tag {
+    -fx-font-size: 10px;
+    -fx-padding: 1 8 1 8;
+    -fx-background-radius: 9;
+}
+
+.tag-neutral {
+    -fx-background-color: rgba(168, 94, 43, 0.10);
+    -fx-text-fill: -pc-text-secondary;
+}
+
+.tag-danger {
+    -fx-background-color: rgba(196, 61, 42, 0.10);
+    -fx-text-fill: -pc-danger;
+}
+
+.tag-warn {
+    -fx-background-color: rgba(201, 138, 46, 0.14);
+    -fx-text-fill: #a86b12;
+}
+
+/* ———— 开关 ———— */
+.switch-track {
+    -fx-background-color: rgba(168, 94, 43, 0.25);
+    -fx-background-radius: 10;
+}
+
+.switch:on .switch-track {
+    -fx-background-color: -pc-accent;
+}
+
+.switch-thumb {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-min-width: 16;
+    -fx-min-height: 16;
+    -fx-max-width: 16;
+    -fx-max-height: 16;
+}
+
+.switch:locked {
+    -fx-opacity: 0.45;
+}
+
+.switch:busy {
+    -fx-opacity: 0.6;
+}
+
+/* ———— 详情页 ———— */
+.detail-page {
+    -fx-spacing: 24;
+}
+
+.back-link {
+    -fx-text-fill: -pc-text-tertiary;
+    -fx-font-size: 12.5px;
+}
+
+.back-link:hover {
+    -fx-text-fill: -pc-accent;
+}
+
+.detail-title {
+    -fx-text-fill: -pc-text;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.detail-package-id {
+    -fx-font-family: "Consolas", "Microsoft YaHei UI", monospace;
+    -fx-text-fill: -pc-text-tertiary;
+    -fx-font-size: 12px;
+}
+
+.detail-description {
+    -fx-text-fill: -pc-text-secondary;
+    -fx-font-size: 14px;
+}
+
+.detail-section {
+    -fx-padding: 8 0 0 0;
+}
+
+.section-heading {
+    -fx-text-fill: -pc-text;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.section-count {
+    -fx-text-fill: -pc-text-tertiary;
+    -fx-font-size: 12px;
+}
+
+.entry-row {
+    -fx-padding: 12 0 12 0;
+    -fx-border-color: transparent transparent -pc-line transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.row-title {
+    -fx-text-fill: -pc-text;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+}
+
+.row-detail {
+    -fx-text-fill: -pc-text-tertiary;
+    -fx-font-size: 11.5px;
+}
+
+.row-state {
+    -fx-text-fill: -pc-text-secondary;
+    -fx-font-size: 12px;
+}
+
+.row-failure {
+    -fx-text-fill: -pc-danger;
+    -fx-font-size: 12px;
+}
+
+.state-active {
+    -fx-fill: -pc-success;
+}
+
+.state-pending {
+    -fx-fill: -pc-warn;
+}
+
+.state-failed {
+    -fx-fill: -pc-danger;
+}
+
+.state-disabled {
+    -fx-fill: #b8a898;
+}

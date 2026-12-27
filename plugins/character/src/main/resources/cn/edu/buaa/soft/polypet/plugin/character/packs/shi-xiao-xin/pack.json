@@ -1,0 +1,79 @@
+{
+  "name": "士小信",
+  "sheet": "spritesheet.png",
+  "cellWidth": 192,
+  "cellHeight": 208,
+  "baseline": 203,
+  "actions": {
+    "idle": {
+      "loop": true,
+      "ms": 160,
+      "frames": [
+        { "row": 0, "col": 0, "ms": 1000, "blink": { "row": 0, "col": 1 } },
+        { "row": 0, "col": 2, "blink": { "row": 0, "col": 3 } },
+        { "row": 0, "col": 4, "blink": { "row": 0, "col": 3 } },
+        { "row": 0, "col": 5, "blink": { "row": 0, "col": 3 } },
+        { "row": 0, "col": 4, "blink": { "row": 0, "col": 3 } },
+        { "row": 0, "col": 2, "blink": { "row": 0, "col": 3 } }
+      ]
+    },
+    "tap-ready": { "loop": true, "frames": [ { "row": 11, "col": 0, "blink": { "row": 12, "col": 0 } } ] },
+    "tap-left": { "loop": true, "frames": [ { "row": 11, "col": 1, "blink": { "row": 12, "col": 1 } } ] },
+    "tap-right": { "loop": true, "frames": [ { "row": 11, "col": 2, "blink": { "row": 12, "col": 2 } } ] },
+    "waving": {
+      "ms": 140,
+      "frames": [
+        { "row": 3, "col": 0 }, { "row": 3, "col": 1 }, { "row": 3, "col": 2 }, { "row": 3, "col": 3 },
+        { "row": 3, "col": 2 }, { "row": 3, "col": 3 }, { "row": 3, "col": 1 }, { "row": 3, "col": 0 }
+      ]
+    },
+    "jumping": {
+      "ms": 120,
+      "frames": [
+        { "row": 4, "col": 0 }, { "row": 4, "col": 1 }, { "row": 4, "col": 2 }, { "row": 4, "col": 3 },
+        { "row": 4, "col": 4 }
+      ]
+    },
+    "failed": {
+      "ms": 170,
+      "frames": [
+        { "row": 5, "col": 0 }, { "row": 5, "col": 1 }, { "row": 5, "col": 2 }, { "row": 5, "col": 3 },
+        { "row": 5, "col": 4 }, { "row": 5, "col": 5 }, { "row": 5, "col": 6 }, { "row": 5, "col": 7 }
+      ]
+    },
+    "waiting": {
+      "ms": 160,
+      "frames": [
+        { "row": 6, "col": 0 }, { "row": 6, "col": 1 }, { "row": 6, "col": 2 }, { "row": 6, "col": 3 },
+        { "row": 6, "col": 4 }, { "row": 6, "col": 5 }
+      ]
+    },
+    "arms-crossed": {
+      "ms": 170,
+      "frames": [
+        { "row": 7, "col": 0 }, { "row": 7, "col": 1 }, { "row": 7, "col": 2 }, { "row": 7, "col": 3 },
+        { "row": 7, "col": 4 }, { "row": 7, "col": 5 }
+      ]
+    },
+    "review": {
+      "ms": 170,
+      "frames": [
+        { "row": 8, "col": 0 }, { "row": 8, "col": 1 }, { "row": 8, "col": 2 }, { "row": 8, "col": 3 },
+        { "row": 8, "col": 4 }, { "row": 8, "col": 5 }
+      ]
+    },
+    "mouth-open": {
+      "frames": [
+        { "row": 13, "col": 0, "ms": 50 }, { "row": 13, "col": 1, "ms": 60 },
+        { "row": 13, "col": 2, "ms": 80 }, { "row": 13, "col": 3, "ms": 100 }
+      ]
+    },
+    "swallow": {
+      "frames": [
+        { "row": 14, "col": 0, "ms": 50 }, { "row": 14, "col": 1, "ms": 70 },
+        { "row": 14, "col": 2, "ms": 70 }, { "row": 14, "col": 3, "ms": 110 },
+        { "row": 14, "col": 4, "ms": 80 }, { "row": 14, "col": 5, "ms": 120 }
+      ]
+    }
+  }
+}

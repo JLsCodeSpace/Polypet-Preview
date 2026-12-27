@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>cn.edu.buaa.soft.polypet</groupId>
+    <artifactId>polypet-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>polypet-api</artifactId>
+  <name>Polypet API</name>
+  <description>插件 SDK：Context、Plugin、Service、ServiceKey、Effect、事件、配置 schema 与各能力的服务定义。只放接口与类型。</description>
+
+  <dependencies>
+    <!-- 服务定义里会出现 JavaFX 类型（如插槽内容 Node），由内核在运行时提供 -->
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+</project>
